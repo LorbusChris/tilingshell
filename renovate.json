@@ -1,0 +1,25 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:best-practices",
+    ":semanticCommits"
+  ],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 5am on monday"]
+  },
+  "packageRules": [
+    {
+      "description": "Group build tooling updates into a single PR",
+      "matchPackageNames": ["esbuild", "typescript", "@types/**"],
+      "groupName": "build tooling"
+    },
+    {
+      "description": "Lint and formatting tools rarely need individual review",
+      "matchPackageNames": ["eslint", "eslint-**", "@eslint/**", "prettier", "typescript-eslint"],
+      "groupName": "linters",
+      "automerge": true,
+      "matchUpdateTypes": ["minor", "patch"]
+    }
+  ]
+}
